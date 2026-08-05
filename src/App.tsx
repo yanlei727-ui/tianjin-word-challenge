@@ -21,7 +21,6 @@ import ListenSpeedPage from './pages/ListenSpeedPage';
 import SpellingPracticePage from './pages/SpellingPracticePage';
 import ContextFillPage from './pages/ContextFillPage';
 import VerbPhrasesPage from './pages/VerbPhrasesPage';
-import './index.css';
 
 function ListenSpeedRedirect() {
   const [searchParams] = useSearchParams();
