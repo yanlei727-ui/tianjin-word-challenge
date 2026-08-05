@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, Shapes, FileText, ListChecks, NotebookTabs, Star, Target, Zap, Pencil, Headphones, FileInput, ArrowRight } from 'lucide-react';
+import { BookOpen, BookOpenCheck, Shapes, FileText, ListChecks, NotebookTabs, Star, Target, Zap, Pencil, Headphones, FileInput, ArrowRight } from 'lucide-react';
 import { MODULES, getModuleWords } from '../utils/modules';
 import { loadProgress } from '../utils/storage';
 
@@ -65,6 +65,19 @@ export default function VocabularyCenter() {
               </Link>
             );
           })}
+          <Link to="/verb-phrases" className="vc-list-card">
+            <div className="home-module-icon" style={{ width: 40, height: 40, borderRadius: 10, background: 'var(--purple-light)' }}>
+              <BookOpenCheck size={22} strokeWidth={2} color="var(--purple)" />
+            </div>
+            <div className="vc-list-info">
+              <span className="vc-list-name">动词短语</span>
+              <span className="vc-list-count">179 条分类短语 · 中考高频考点</span>
+              <div className="vc-list-bottom">
+                <span className="vc-list-samples">put off · look after · take part in</span>
+                <span className="vc-list-arrow-wrap"><ArrowRight size={16} /></span>
+              </div>
+            </div>
+          </Link>
         </div>
       </section>
 

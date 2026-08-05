@@ -20,6 +20,7 @@ import FavoriteQuizPage from './pages/FavoriteQuizPage';
 import ListenSpeedPage from './pages/ListenSpeedPage';
 import SpellingPracticePage from './pages/SpellingPracticePage';
 import ContextFillPage from './pages/ContextFillPage';
+import VerbPhrasesPage from './pages/VerbPhrasesPage';
 import './index.css';
 
 function ListenSpeedRedirect() {
@@ -58,6 +59,7 @@ export default function App() {
             <Route path="/auto-recognize" element={<ListenSpeedPage />} />
             <Route path="/spelling" element={<SpellingPracticePage />} />
             <Route path="/context-fill" element={<ContextFillPage />} />
+            <Route path="/verb-phrases" element={<VerbPhrasesPage />} />
             <Route path="/listen-speed" element={<ListenSpeedRedirect />} />
           </Routes>
         </main>
