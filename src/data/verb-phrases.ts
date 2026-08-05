@@ -235,3 +235,24 @@ export const PARTICLE_PHRASE_COUNT = PARTICLE_PHRASE_GROUPS.reduce(
   (total, item) => total + item.phrases.length,
   0,
 );
+
+export interface PracticePhrase extends PhraseItem {
+  id: number;
+}
+
+export const UNIQUE_VERB_PHRASES: PracticePhrase[] = (() => {
+  const phrases = new Map<string, PhraseItem>();
+
+  [...CORE_VERB_PHRASE_GROUPS, ...PARTICLE_PHRASE_GROUPS].forEach((item) => {
+    item.phrases.forEach((phrase) => {
+      if (!phrases.has(phrase.phrase)) {
+        phrases.set(phrase.phrase, phrase);
+      }
+    });
+  });
+
+  return Array.from(phrases.values()).map((phrase, index) => ({
+    id: index + 1,
+    ...phrase,
+  }));
+})();

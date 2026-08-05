@@ -129,6 +129,13 @@ export default function VocabularyCenter() {
             <span className="vc-training-name">例句填空</span>
             <span className="vc-training-desc">结合语境完成单词填空</span>
           </Link>
+          <Link to="/verb-phrase-practice" className="vc-training-card">
+            <div className="vc-training-icon">
+              <BookOpenCheck size={26} strokeWidth={2} />
+            </div>
+            <span className="vc-training-name">短语训练</span>
+            <span className="vc-training-desc">中考动词短语选择与默写练习</span>
+          </Link>
         </div>
       </section>
 

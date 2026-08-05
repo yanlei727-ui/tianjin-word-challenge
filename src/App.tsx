@@ -21,6 +21,7 @@ import ListenSpeedPage from './pages/ListenSpeedPage';
 import SpellingPracticePage from './pages/SpellingPracticePage';
 import ContextFillPage from './pages/ContextFillPage';
 import VerbPhrasesPage from './pages/VerbPhrasesPage';
+import VerbPhrasePracticePage from './pages/VerbPhrasePracticePage';
 
 function ListenSpeedRedirect() {
   const [searchParams] = useSearchParams();
@@ -59,6 +60,7 @@ export default function App() {
             <Route path="/spelling" element={<SpellingPracticePage />} />
             <Route path="/context-fill" element={<ContextFillPage />} />
             <Route path="/verb-phrases" element={<VerbPhrasesPage />} />
+            <Route path="/verb-phrase-practice" element={<VerbPhrasePracticePage />} />
             <Route path="/listen-speed" element={<ListenSpeedRedirect />} />
           </Routes>
         </main>
