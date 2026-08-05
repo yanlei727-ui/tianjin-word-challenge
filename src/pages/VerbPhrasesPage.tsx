@@ -8,6 +8,7 @@ import {
   PARTICLE_PHRASE_COUNT,
   PARTICLE_PHRASE_GROUPS,
 } from '../data/verb-phrases';
+import { VERB_PHRASE_EXAMPLES } from '../data/verb-phrase-examples';
 
 type ViewMode = 'verb' | 'particle';
 
@@ -23,10 +24,11 @@ export default function VerbPhrasesPage() {
     return sourceGroups
       .map((item) => ({
         ...item,
-        phrases: item.phrases.filter(
-          ({ phrase, meaning }) =>
-            phrase.toLowerCase().includes(query) || meaning.toLowerCase().includes(query),
-        ),
+        phrases: item.phrases.filter(({ phrase, meaning }) => {
+          const phraseExample = VERB_PHRASE_EXAMPLES[phrase];
+          return [phrase, meaning, phraseExample?.example, phraseExample?.exampleZh]
+            .some((value) => value?.toLowerCase().includes(query));
+        }),
       }))
       .filter((item) => item.phrases.length > 0);
   }, [search, sourceGroups]);
@@ -95,7 +97,9 @@ export default function VerbPhrasesPage() {
               <span className="phrase-group-count">{item.phrases.length} 条</span>
             </header>
             <div className="phrase-list">
-              {item.phrases.map(({ phrase, meaning }) => (
+              {item.phrases.map(({ phrase, meaning }) => {
+                const phraseExample = VERB_PHRASE_EXAMPLES[phrase];
+                return (
                 <div className="phrase-row" key={`${item.key}-${phrase}`}>
                   <button
                     type="button"
@@ -106,10 +110,17 @@ export default function VerbPhrasesPage() {
                   >
                     <Volume2 size={17} />
                   </button>
-                  <strong>{phrase}</strong>
-                  <span>{meaning}</span>
+                  <div className="phrase-word-block">
+                    <strong>{phrase}</strong>
+                    <span>{meaning}</span>
+                  </div>
+                  <div className="phrase-example-block">
+                    <span className="phrase-example-en">{phraseExample.example}</span>
+                    <span className="phrase-example-zh">{phraseExample.exampleZh}</span>
+                  </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </section>
         ))}

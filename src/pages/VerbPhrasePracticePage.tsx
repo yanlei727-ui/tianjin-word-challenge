@@ -209,6 +209,22 @@ export default function VerbPhrasePracticePage() {
             <div className={`quiz-feedback ${correct ? 'correct' : 'wrong'}`}>
               {correct ? '✅ 回答正确！' : `❌ 正确答案：${current.phrase}`}
             </div>
+            <div className="pp-example-card">
+              <div>
+                <span className="pp-example-label">中考语境例句</span>
+                <strong>{current.example}</strong>
+                <span>{current.exampleZh}</span>
+              </div>
+              <button
+                type="button"
+                className="phrase-speak"
+                onClick={() => speakWord(current.example)}
+                aria-label="朗读例句"
+                title="朗读例句"
+              >
+                <Volume2 size={17} />
+              </button>
+            </div>
             <div className="pp-answer-actions">
               <button className="btn-speak" onClick={() => speakWord(current.phrase)}>
                 <Volume2 size={18} /> 朗读短语

@@ -1,3 +1,5 @@
+import { VERB_PHRASE_EXAMPLES, type PhraseExample } from './verb-phrase-examples';
+
 export interface PhraseItem {
   phrase: string;
   meaning: string;
@@ -236,7 +238,7 @@ export const PARTICLE_PHRASE_COUNT = PARTICLE_PHRASE_GROUPS.reduce(
   0,
 );
 
-export interface PracticePhrase extends PhraseItem {
+export interface PracticePhrase extends PhraseItem, PhraseExample {
   id: number;
 }
 
@@ -251,8 +253,16 @@ export const UNIQUE_VERB_PHRASES: PracticePhrase[] = (() => {
     });
   });
 
-  return Array.from(phrases.values()).map((phrase, index) => ({
-    id: index + 1,
-    ...phrase,
-  }));
+  return Array.from(phrases.values()).map((phrase, index) => {
+    const phraseExample = VERB_PHRASE_EXAMPLES[phrase.phrase];
+    if (!phraseExample) {
+      throw new Error(`Missing example for verb phrase: ${phrase.phrase}`);
+    }
+
+    return {
+      id: index + 1,
+      ...phrase,
+      ...phraseExample,
+    };
+  });
 })();
