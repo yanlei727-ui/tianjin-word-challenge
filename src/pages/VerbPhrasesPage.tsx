@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpenCheck, Search, Volume2 } from 'lucide-react';
 import { speakWord } from '../utils/speech';
+import PhraseExampleText from '../components/PhraseExampleText';
 import {
   CORE_PHRASE_COUNT,
   CORE_VERB_PHRASE_GROUPS,
@@ -115,7 +116,11 @@ export default function VerbPhrasesPage() {
                     <span>{meaning}</span>
                   </div>
                   <div className="phrase-example-block">
-                    <span className="phrase-example-en">{phraseExample.example}</span>
+                    <PhraseExampleText
+                      phrase={phrase}
+                      example={phraseExample.example}
+                      className="phrase-example-en"
+                    />
                     <span className="phrase-example-zh">{phraseExample.exampleZh}</span>
                   </div>
                 </div>

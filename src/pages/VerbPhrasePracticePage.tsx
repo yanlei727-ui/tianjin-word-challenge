@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, Keyboard, ListChecks, RotateCcw, Volume2 } from 'lucide-react';
 import { UNIQUE_VERB_PHRASES, type PracticePhrase } from '../data/verb-phrases';
 import { speakWord, stopSpeaking } from '../utils/speech';
+import PhraseExampleText from '../components/PhraseExampleText';
 
 type PracticeMode = 'choice' | 'spelling';
 
@@ -212,7 +213,11 @@ export default function VerbPhrasePracticePage() {
             <div className="pp-example-card">
               <div>
                 <span className="pp-example-label">中考语境例句</span>
-                <strong>{current.example}</strong>
+                <PhraseExampleText
+                  phrase={current.phrase}
+                  example={current.example}
+                  className="pp-example-en"
+                />
                 <span>{current.exampleZh}</span>
               </div>
               <button

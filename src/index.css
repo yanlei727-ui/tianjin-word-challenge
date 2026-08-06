@@ -4051,6 +4051,16 @@ body {
   line-height: 1.5;
 }
 
+.phrase-example-focus {
+  padding: 1px 3px;
+  border-radius: 4px;
+  color: #6d28d9;
+  background: #ede9fe;
+  font-weight: 800;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
 .phrase-example-zh {
   color: var(--gray-500);
   font-size: 0.78rem;
@@ -4210,9 +4220,10 @@ body {
   font-weight: 800;
 }
 
-.pp-example-card strong {
+.pp-example-en {
   color: var(--gray-900);
   font-size: 0.94rem;
+  font-weight: 700;
   line-height: 1.55;
 }
 
