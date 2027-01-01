@@ -65,6 +65,19 @@ export default function VocabularyCenter() {
               </Link>
             );
           })}
+          <Link to="/textbook-phrases" className="vc-list-card">
+            <div className="home-module-icon" style={{ width: 40, height: 40, borderRadius: 10, background: "var(--orange-light)" }}>
+              <BookOpenCheck size={22} strokeWidth={2} color="var(--orange)" />
+            </div>
+            <div className="vc-list-info">
+              <span className="vc-list-name">课本重点词组</span>
+              <span className="vc-list-count">71 条重点表达 · 淳淳课本专属</span>
+              <div className="vc-list-bottom">
+                <span className="vc-list-samples">词组清单 · 闪卡记忆 · 10题测验</span>
+                <span className="vc-list-arrow-wrap"><ArrowRight size={16} /></span>
+              </div>
+            </div>
+          </Link>
           <Link to="/verb-phrases" className="vc-list-card">
             <div className="home-module-icon" style={{ width: 40, height: 40, borderRadius: 10, background: 'var(--purple-light)' }}>
               <BookOpenCheck size={22} strokeWidth={2} color="var(--purple)" />
