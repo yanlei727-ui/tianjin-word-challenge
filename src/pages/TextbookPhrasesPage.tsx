@@ -33,10 +33,6 @@ function shuffle<T,>(items: T[]): T[] {
   return result;
 }
 
-function normalize(value: string) {
-  return value.toLowerCase().trim().replace(/[.…]/g, '.').replace(/\s+/g, ' ');
-}
-
 export default function TextbookPhrasesPage() {
   const [mode, setMode] = useState<Mode>('list');
   const [search, setSearch] = useState('');
